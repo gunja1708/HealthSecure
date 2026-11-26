@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSecure | Add Patient</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+            margin: 0;
+            color: #263746;
+        }
+
+        header {
+            background: #126782;
+            color: white;
+            padding: 18px 7%;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #126782;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .message {
+            background: #fce8e8;
+            color: #a12626;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #126782;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>HealthSecure</h2>
+    </header>
+
+    <main>
+        <div class="panel">
+            <h1>Add Patient Record</h1>
+            <p>Patient information will be encrypted before storage.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('add_patient') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="name">Patient Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="0" max="120" required>
+
+                <label for="condition">Medical Condition</label>
+                <input type="text" id="condition" name="condition" required>
+
+                <label for="doctor">Doctor Name</label>
+                <input type="text" id="doctor" name="doctor" required>
+
+                <button type="submit">Encrypt and Save Record</button>
+            </form>
+
+            <a href="{{ url_for('patients') }}">← Back to Patients</a>
+        </div>
+    </main>
+</body>
+</html>

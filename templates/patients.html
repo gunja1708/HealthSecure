@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSecure | Patient Records</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+            margin: 0;
+            color: #263746;
+        }
+
+        header {
+            background: #126782;
+            color: white;
+            padding: 18px 7%;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th { background: #e8f2f6; }
+
+        a { color: #126782; text-decoration: none; }
+
+        .back { display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>HealthSecure - Patient Records</h2>
+    </header>
+
+    <main>
+        <div class="panel">
+            <h1>Patient Records</h1>
+            <p>Records are decrypted only after access is authorized.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Condition</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.id }}</td>
+                        <td>{{ patient.name }}</td>
+                        <td>{{ patient.condition }}</td>
+                        <td>
+                            <a href="{{ url_for('patient_detail', patient_id=patient.id) }}">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No patient records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if current_user.role == 'doctor' %}
+                <p><a href="{{ url_for('add_patient') }}">+ Add New Patient</a></p>
+            {% endif %}
+
+            <a class="back" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        </div>
+    </main>
+</body>
+</html>

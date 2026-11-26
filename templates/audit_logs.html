@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSecure | Audit Logs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+            margin: 0;
+            color: #263746;
+        }
+
+        header {
+            background: #126782;
+            color: white;
+            padding: 18px 7%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .status {
+            padding: 13px;
+            border-radius: 7px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .valid {
+            background: #e4f5e9;
+            color: #176b35;
+        }
+
+        .invalid {
+            background: #fde8e8;
+            color: #a12626;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        th {
+            background: #e8f2f6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #126782;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>HealthSecure - Audit Dashboard</h2>
+    </header>
+
+    <main>
+        <div class="panel">
+            <h1>Security Audit Logs</h1>
+
+            {% if chain_valid %}
+                <div class="status valid">
+                    Audit chain verification passed.
+                </div>
+            {% else %}
+                <div class="status invalid">
+                    Audit chain verification failed. Investigate the records.
+                </div>
+            {% endif %}
+
+            <p>Showing the latest {{ logs|length }} events.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event ID</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Patient ID</th>
+                        <th>Timestamp (UTC)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.id }}</td>
+                        <td>{{ log.username }}</td>
+                        <td>{{ log.action }}</td>
+                        <td>{{ log.patient_id if log.patient_id else "-" }}</td>
+                        <td>{{ log.timestamp }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No audit events recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        </div>
+    </main>
+</body>
+</html>

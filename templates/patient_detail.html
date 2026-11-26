@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSecure | Patient Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+            margin: 0;
+            color: #263746;
+        }
+
+        header {
+            background: #126782;
+            color: white;
+            padding: 18px 7%;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .detail {
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail strong {
+            display: inline-block;
+            width: 130px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 22px;
+            color: #126782;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>HealthSecure</h2>
+    </header>
+
+    <main>
+        <div class="panel">
+            <h1>Patient Details</h1>
+
+            <div class="detail">
+                <strong>Name:</strong> {{ patient.name }}
+            </div>
+
+            <div class="detail">
+                <strong>Age:</strong> {{ patient.age }}
+            </div>
+
+            <div class="detail">
+                <strong>Condition:</strong> {{ patient.condition }}
+            </div>
+
+            <div class="detail">
+                <strong>Doctor:</strong> {{ patient.doctor }}
+            </div>
+
+            <a href="{{ url_for('patients') }}">← Back to Patient Records</a>
+        </div>
+    </main>
+</body>
+</html>

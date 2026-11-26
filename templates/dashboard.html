@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSecure | Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+            color: #263746;
+        }
+
+        header {
+            background: #126782;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .count {
+            font-size: 36px;
+            font-weight: bold;
+            color: #126782;
+        }
+
+        .links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .links a {
+            background: #126782;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>HealthSecure</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>Welcome, {{ current_user.username }}!</h1>
+            <p>Role: <strong>{{ current_user.role|capitalize }}</strong></p>
+
+            <h3>Total Patient Records</h3>
+            <div class="count">{{ total_patients }}</div>
+
+            <div class="links">
+                {% if current_user.role in ['doctor', 'nurse'] %}
+                    <a href="{{ url_for('patients') }}">View Patients</a>
+                {% endif %}
+
+                {% if current_user.role == 'doctor' %}
+                    <a href="{{ url_for('add_patient') }}">Add Patient</a>
+                {% endif %}
+                {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('audit_logs') }}">View Security Audit Logs</a>
+                    <a href="{{ url_for('anomaly_dashboard') }}">View Anomaly Detection</a>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

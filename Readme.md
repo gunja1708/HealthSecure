@@ -103,4 +103,3 @@ use or real patient information.
 Gunja [Your Surname]
 
 Thapar Institute of Engineering and Technology
-s

@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSecure | Anomaly Detection</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+            margin: 0;
+            color: #263746;
+        }
+
+        header {
+            background: #126782;
+            color: white;
+            padding: 18px 7%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #e8f2f6;
+        }
+
+        .normal {
+            color: #176b35;
+            font-weight: bold;
+        }
+
+        .anomaly {
+            color: #b42318;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #666;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 22px;
+            color: #126782;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>HealthSecure - Anomaly Detection</h2>
+    </header>
+
+    <main>
+        <div class="panel">
+
+            <h1>Machine Learning Security Monitoring</h1>
+
+            <p>
+                Isolation Forest analyses user activity recorded
+                during the last 10 minutes.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Events (10 min)</th>
+                        <th>Prediction</th>
+                        <th>Anomaly Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in results %}
+                    <tr>
+                        <td>{{ item.username }}</td>
+                        <td>{{ item.role|capitalize }}</td>
+                        <td>{{ item.event_count }}</td>
+
+                        <td>
+                            {% if item.is_anomaly %}
+                                <span class="anomaly">Anomaly Detected</span>
+                            {% else %}
+                                <span class="normal">Normal</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.anomaly_score }}</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5">
+                            No recent user activity available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p class="note">
+                Model: Isolation Forest<br>
+                Training data: Synthetic normal activity profiles<br>
+                Observation window: 10 minutes<br>
+                Note: An anomaly is an alert for investigation,
+                not proof of malicious activity.
+            </p>
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+    </main>
+</body>
+</html>
